@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback System · Telecom Service</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    
+    <!-- Libraries -->
+    <script src="https://unpkg.com/html5-qrcode"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="stage">
+    <div class="card">
+        
+        <!-- SCREEN 0: SCANNER -->
+        <div id="screenAuth" class="screen active">
+            <div class="header">
+                <div class="icon">📡</div>
+                <h1>ບໍລິການເຄືອຂ່າຍມືຖື</h1>
+                <p>ສະແກນ QR ພະນັກງານເພື່ອປະເມີນ</p>
+            </div>
+
+            <div class="scanner-box">
+                <div id="reader"></div>
+                <img id="file-preview" alt="QR Preview">
+                
+                <!-- ກອບສະແກນທີ່ສວຍງາມ (Overlay) -->
+                <div class="scan-overlay" id="scanOverlay">
+                    <div class="scan-frame">
+                        <div class="laser"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="scan-btns">
+                <button id="btnStartCam" class="btn-alt">📷 ໃຊ້ກ້ອງສະແກນ</button>
+                <label class="btn-alt">
+                    🖼️ ເລືອກຮູບ QR
+                    <input type="file" id="qr-file" accept="image/*" style="display:none">
+                </label>
+            </div>
+
+            <div class="manual-box">
+                <input type="text" id="staffIdInput" placeholder="ຫຼື ປ້ອນລະຫັດພະນັກງານ...">
+                <button id="btnManualCheck">ຢືນຢັນ</button>
+            </div>
+        </div>
+
+        <!-- SCREEN 1: RATING -->
+        <div id="screenRate" class="screen">
+            <div class="staff-card">
+                <img src="" id="staffImg" class="staff-photo">
+                <div class="staff-info">
+                    <h3 id="staffName">---</h3>
+                    <p id="staffRole">Customer Service</p>
+                    <span id="displayStaffId" class="id-badge">ID: ---</span>
+                </div>
+            </div>
+
+            <div class="stars" id="stars">
+                <button class="star-btn" data-v="1">★</button>
+                <button class="star-btn" data-v="2">★</button>
+                <button class="star-btn" data-v="3">★</button>
+                <button class="star-btn" data-v="4">★</button>
+                <button class="star-btn" data-v="5">★</button>
+            </div>
+            <div id="rateCaption" class="caption">&nbsp;</div>
+
+            <div id="tagsArea" style="display:none">
+                <p id="tagLabel" class="tags-label">ເລືອກຫົວຂໍ້</p>
+                <div class="tag-grid" id="tagGrid"></div>
+            </div>
+
+            <textarea id="commentText" placeholder="ຂໍ້ສະເໜີແນະເພີ່ມເຕີມ..."></textarea>
+            
+            <button id="submitBtn" class="submit-btn" disabled>ສົ່ງຄວາມຄິດເຫັນ</button>
+        </div>
+
+        <!-- SCREEN 2: SUCCESS -->
+        <div id="screenThanks" class="screen">
+            <div class="success-ui">
+                <div class="check-icon">✓</div>
+                <h1>ຂອບໃຈຫຼາຍໆ</h1>
+                <p>ພວກເຮົາຈະນຳໃຊ້ຄຳຄິດເຫັນຂອງທ່ານ<br>ເພື່ອປັບປຸງການບໍລິການໃຫ້ດີຂຶ້ນ</p>
+                <button id="btnReload" class="btn-alt" style="margin: 20px auto; width: 150px;">ກັບຄືນໜ້າຫຼັກ</button>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
